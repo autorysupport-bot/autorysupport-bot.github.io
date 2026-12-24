@@ -35,6 +35,13 @@
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
 
+<!-- 웹폰트: 한글 전체 글리프를 담은 웹폰트만 사용해요 (로컬 축소 서브셋 @font-face 제거) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&amp;family=Gowun+Batang:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
 <!--
   Google Search Console 소유 확인을 할 때 받은 메타 태그를 여기에 붙여 주세요:
   <meta name="google-site-verification" content="받은값">
@@ -55,13 +62,6 @@
   "image": "https://autorysupport-bot.github.io/assets/og-autory.png",
   "screenshot": ["https://autorysupport-bot.github.io/assets/store-igloo.webp", "https://autorysupport-bot.github.io/assets/market-buy.webp", "https://autorysupport-bot.github.io/assets/market-sell.webp", "https://autorysupport-bot.github.io/assets/cal-photo-calendar.webp"],
   "featureList": ["하루 세 마디 질문", "사진 자동 정리", "사진 캘린더 자동 등록", "카카오톡 채팅(카카오 AI 마켓플레이스 · Be My Agent 기반)", "하루의 발자국", "걸음 수·날씨", "다양한 가구·오토의 방 테마 5종", "이글루 상점·생선가게", "PDF 일기책"],
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "KRW",
-    "category": "free",
-    "description": "핵심 기록 기능 무료 (출시 예정)"
-  },
   "publisher": {
     "@type": "Organization",
     "name": "AUTORY",
@@ -73,14 +73,12 @@
 </script>
 
 <style>
-/* ============ fonts (subset of the AUTORY app fonts) ============ */
-/* 굵기 체계: 400 본문·캡션 / 500 라운드 라벨·태그·배지 / 600 AUTORY 워드마크 / 700 제목·버튼·카드 타이틀
-   실제 웨이트: Pretendard 400·700, Autory Round 500, Gowun Batang 700, Cormorant 600 — 선언된 웨이트만 사용 */
-@font-face{font-family:"Autory Round Local";src:url("./assets/fonts/autory-round.woff") format("woff");font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:"Gowun Batang Local";src:url("./assets/fonts/gowun-batang-bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:"Pretendard Local";src:url("./assets/fonts/pretendard-regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Pretendard Local";src:url("./assets/fonts/pretendard-bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:"Cormorant Local";src:url("./assets/fonts/cormorant-semibold.woff") format("woff");font-weight:600;font-style:normal;font-display:swap}
+/* ============ fonts ============
+   로컬 축소 서브셋 @font-face는 쓰지 않아요. <head>의 <link>로 불러온 한글 전체 글리프 웹폰트만 사용:
+   제목  Gowun Batang 400·700 (Google Fonts)
+   본문·UI  Pretendard Variable 45~920 동적 서브셋 (jsDelivr)
+   워드마크  Cormorant Garamond 600 (Google Fonts)
+   굵기 체계: 400 본문·캡션 / 500 라벨·태그·배지 / 600 AUTORY 워드마크 / 700 제목·버튼·카드 타이틀 */
 
 /* ============ tokens ============ */
 :root{
@@ -102,10 +100,10 @@
   --snow:#DCEAF4;
   --radius:28px;
   --shadow:0 16px 40px rgba(62,80,56,.10);
-  --font-body:"Pretendard Local","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
-  --font-serif:"Gowun Batang Local","Gowun Batang","Noto Serif KR",serif;
-  --font-round:"Autory Round Local","Autory Round","Pretendard Local",sans-serif;
-  --font-word:"Cormorant Local","Cormorant Garamond",Georgia,serif;
+  --font-body:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --font-serif:"Gowun Batang","Noto Serif KR",serif;
+  --font-round:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --font-word:"Cormorant Garamond",Georgia,serif;
 }
 
 /* ============ base ============ */
@@ -312,10 +310,11 @@ button{font:inherit}
 .extras-grid{margin-top:16px;display:grid;gap:14px}
 @media (min-width:700px){.extras-grid{grid-template-columns:repeat(3,1fr)}}
 .extra{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:#FFFDF8;border:1px solid rgba(62,80,56,.08)}
-.extra-ico{width:38px;height:38px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;background:var(--green-soft);color:var(--green)}
-.extra-ico svg{width:20px;height:20px}
+.extra-ico{display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex:0 0 auto;border-radius:12px;background:var(--green-soft);color:var(--green);overflow:hidden}
+.extra-ico svg{display:block;width:22px;height:22px;flex:0 0 auto}
+.extra-body{flex:1 1 auto;min-width:0}
 .extra b{display:block;font-size:.95rem;font-weight:700;line-height:1.4;color:var(--ink)}
-.extra span{display:block;margin-top:3px;font-size:.82rem;line-height:1.6;color:var(--muted)}
+.extra-body span{display:block;margin-top:3px;font-size:.82rem;line-height:1.6;color:var(--muted)}
 
 /* ---- shop ---- */
 .shop-hero{margin-top:6px;position:relative;border-radius:30px;overflow:hidden;background:linear-gradient(180deg,#E7F1F8 0%,#D5E7F3 100%);border:1px solid rgba(47,61,107,.10);box-shadow:var(--shadow)}
@@ -333,25 +332,13 @@ button{font:inherit}
 .launch-card .kicker::before{background:var(--butter)}
 .launch-card h2{margin-top:12px;font-size:clamp(1.7rem,4.6vw,2.7rem);color:#FAF6EA}
 .launch-lead{margin-top:14px;max-width:34em;color:#D9D8EC;font-size:1rem;line-height:1.82}
-.launch-grid{margin-top:28px;display:grid;gap:18px}
-@media (min-width:900px){.launch-grid{grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}}
+.launch-grid{margin-top:28px;display:grid;gap:18px;max-width:640px}
 .event-card{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:24px 22px;border-radius:24px;background:var(--butter);color:#1B2450;box-shadow:0 14px 32px rgba(8,12,36,.24)}
 .event-card .ev-tag{align-self:flex-start;font-family:var(--font-round);font-weight:500;font-size:.78rem;letter-spacing:.08em;padding:5px 11px;border-radius:999px;background:rgba(27,36,80,.1)}
 .event-card h3{font-size:clamp(1.24rem,2.5vw,1.5rem);color:#1B2450}
 .event-card p{font-size:.93rem;line-height:1.75;color:#2B3357}
 .event-card .btn{align-self:flex-start;margin-top:6px;background:#1B2450;color:#FAF6EA;box-shadow:none}
 .event-card .btn:hover{background:#232F63}
-.plan-box{padding:22px 20px;border-radius:24px;background:rgba(250,247,240,.08);border:1px solid rgba(250,247,240,.18)}
-.plan-box h3{font-size:1.05rem;color:#FAF6EA;font-family:var(--font-body);font-weight:700;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.plan-box h3 span{font-family:var(--font-round);font-size:.76rem;color:#C3C6E2;font-weight:500}
-.plans{margin-top:14px;display:grid;gap:10px}
-.plan{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 15px;border-radius:16px;background:rgba(250,247,240,.08)}
-.plan .pname{font-weight:700;font-size:.95rem;color:#FAF6EA}
-.plan .pname small{display:block;font-weight:400;font-size:.78rem;color:#C3C6E2;margin-top:2px;line-height:1.5}
-.plan .pprice{font-family:var(--font-round);font-weight:500;font-size:.9rem;color:var(--butter);white-space:nowrap;text-align:right;line-height:1.45}
-.plan .pprice small{display:block;font-size:.72rem;color:#C3C6E2}
-.plan-foot{margin-top:12px;font-size:.76rem;color:#B9BCD8;line-height:1.65}
-@media (max-width:560px){.plan{flex-wrap:wrap;gap:2px 12px}.plan .pprice{width:100%;text-align:left}.plan .pprice small{display:inline;margin-left:4px}}
 .launch-actions{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px}
 
 /* ---- privacy ---- */
@@ -449,7 +436,6 @@ button{font:inherit}
         </div>
         <div class="hero-meta">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M11 18h2"/></svg>Android · Google Play 출시 예정</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.3l6.1-.7z"/></svg>기록은 무료로 시작해요</span>
         </div>
       </div>
 
@@ -649,16 +635,16 @@ button{font:inherit}
         <h3>그리고, 이런 것도 함께 쌓여요</h3>
         <div class="extras-grid">
           <div class="extra">
-            <span class="extra-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19c3-1 3.5-4 4.5-7 1.5-4.5 5-7.5 9.5-7.5-1 4-2.5 7-5 9-1.6 1.3-3 2-4 2.5"/><circle cx="6.5" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg></span>
-            <div><b>하루의 발자국</b><span>오늘 지나온 길과 머문 곳을 지도에 담아요. 위치는 언제든 끌 수 있어요.</span></div>
+            <span class="extra-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div class="extra-body"><b>하루의 발자국</b><span>오늘 지나온 길과 머문 곳을 지도에 담아요. 위치는 언제든 끌 수 있어요.</span></div>
           </div>
           <div class="extra">
-            <span class="extra-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20c2-6 5-9 9-11 2-1 4-1.5 5-2.5"/><path d="M8 16h6"/><path d="M14 16v4"/><path d="M5.5 9.5a6 6 0 0 1 6-4.5c2.5 0 4.6 1.4 5.5 3.5"/></svg></span>
-            <div><b>걸음 수 · 날씨</b><span>하루의 걸음 수와 그날의 날씨를 나란히 남겨요.</span></div>
+            <span class="extra-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg></span>
+            <div class="extra-body"><b>걸음 수 · 날씨</b><span>하루의 걸음 수와 그날의 날씨를 나란히 남겨요.</span></div>
           </div>
           <div class="extra">
-            <span class="extra-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h9a2.5 2.5 0 0 1 2.5 2.5v12.5H7.5A2.5 2.5 0 0 0 5 22z"/><path d="M16.5 7H19v12.5h-2.5"/><path d="M8.5 9h5M8.5 12.5h5"/></svg></span>
-            <div><b>PDF 일기책</b><span>쌓인 기록을 한 권의 일기책으로 엮어 저장해요.</span></div>
+            <span class="extra-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
+            <div class="extra-body"><b>PDF 일기책</b><span>쌓인 기록을 한 권의 일기책으로 엮어 저장해요.</span></div>
           </div>
         </div>
       </aside>
@@ -679,7 +665,7 @@ button{font:inherit}
       <img src="./assets/store-igloo.webp" width="1600" height="533" loading="lazy" alt="눈 내리는 이글루 상점 카운터에 서서 웃고 있는 오토. 카운터 위에는 생선 접시와 유리병이 놓여 있어요.">
     </figure>
 
-    <p class="shop-note">상점의 구성과 가격은 출시 전까지 다듬어지고 있어요.</p>
+    <p class="shop-note">상점의 구성은 출시 전까지 다듬어지고 있어요.</p>
   </div>
 </section>
 
@@ -695,30 +681,11 @@ button{font:inherit}
         <div class="event-card">
           <span class="ev-tag">출시 알림 이벤트</span>
           <h3>댓글에 '오토' 한마디만 남겨주세요.</h3>
-          <p>@autory.official 게시물 댓글에 '오토'를 남겨주시면, 출시일에 프리미엄 1개월 무료 이용 코드를 보내드려요.</p>
+          <p>@autory.official 게시물 댓글에 '오토'를 남겨주시면, 출시일에 1개월 무료 이용 코드를 보내드려요.</p>
           <a class="btn btn-sm btn-ig" href="https://www.instagram.com/autory.official/" target="_blank" rel="noopener">
             <svg class="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.4"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
             인스타그램에서 소식 받기
           </a>
-        </div>
-
-        <div class="plan-box">
-          <h3>출시 예정 요금제 <span>출시 전 다듬는 중</span></h3>
-          <div class="plans">
-            <div class="plan">
-              <span class="pname">무료<small>하루 세 마디 질문, 사진 자동 정리, 하루의 발자국, 걸음 수·날씨</small></span>
-              <span class="pprice">0원</span>
-            </div>
-            <div class="plan">
-              <span class="pname">프리미엄<small>세부 혜택은 출시와 함께 안내해요</small></span>
-              <span class="pprice">월 5,900원<small>연 39,000원 · 연 결제 추천</small></span>
-            </div>
-            <div class="plan">
-              <span class="pname">보상형 광고<small>선택해서 보는 광고로 토링 받기</small></span>
-              <span class="pprice">하루 2~3회</span>
-            </div>
-          </div>
-          <p class="plan-foot">출시 전까지 요금과 구성이 달라질 수 있어요. 최종 조건은 Google Play 출시 페이지에서 안내해요.</p>
         </div>
       </div>
 
