@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://autorysupport-bot.github.io/sitemap.xml
