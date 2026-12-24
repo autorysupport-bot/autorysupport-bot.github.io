@@ -74,6 +74,8 @@
 
 <style>
 /* ============ fonts (subset of the AUTORY app fonts) ============ */
+/* 굵기 체계: 400 본문·캡션 / 500 라운드 라벨·태그·배지 / 600 AUTORY 워드마크 / 700 제목·버튼·카드 타이틀
+   실제 웨이트: Pretendard 400·700, Autory Round 500, Gowun Batang 700, Cormorant 600 — 선언된 웨이트만 사용 */
 @font-face{font-family:"Autory Round Local";src:url("./assets/fonts/autory-round.woff") format("woff");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"Gowun Batang Local";src:url("./assets/fonts/gowun-batang-bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"Pretendard Local";src:url("./assets/fonts/pretendard-regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
@@ -128,9 +130,9 @@ button{font:inherit}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:0 0 auto}
 .brand-icon{width:38px;height:38px;border-radius:12px;box-shadow:0 4px 12px rgba(30,40,89,.28)}
 .brand-word{font-family:var(--font-word);font-weight:600;font-size:1.5rem;letter-spacing:.04em;line-height:1;color:var(--indigo)}
-.brand-ko{font-family:var(--font-round);font-size:.9rem;color:var(--muted);letter-spacing:.02em;line-height:1;padding-top:4px}
+.brand-ko{font-family:var(--font-round);font-weight:500;font-size:.9rem;color:var(--muted);letter-spacing:.02em;line-height:1;padding-top:4px}
 .nav{display:none;margin-left:auto;align-items:center;gap:4px}
-.nav a{display:inline-block;padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.92rem;transition:background .15s}
+.nav a{display:inline-block;padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;font-size:.92rem;transition:background .15s}
 .nav a:hover{background:rgba(62,80,56,.08)}
 .header-cta{margin-left:auto}
 @media (max-width:420px){.brand-ko{display:none}}
@@ -172,7 +174,7 @@ button{font:inherit}
   .hero-grid{grid-template-columns:1.08fr .92fr;gap:48px}
 }
 .hero-copy{position:relative;z-index:2}
-.pill-tag{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,231,160,.14);border:1px solid rgba(255,231,160,.42);color:var(--butter);font-family:var(--font-round);font-size:.84rem;letter-spacing:.02em;line-height:1.3}
+.pill-tag{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,231,160,.14);border:1px solid rgba(255,231,160,.42);color:var(--butter);font-family:var(--font-round);font-weight:500;font-size:.84rem;letter-spacing:.02em;line-height:1.3}
 .pill-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--butter);box-shadow:0 0 0 4px rgba(255,231,160,.18)}
 .hero h1{margin:20px 0 0;font-size:clamp(1.95rem,5.8vw,3.35rem);line-height:1.32;color:#FAF6EA;text-wrap:balance}
 .hero h1 .em{color:var(--butter)}
@@ -180,7 +182,7 @@ button{font:inherit}
 .hero-sub + .hero-sub{margin-top:10px}
 .hero-sub.hook{color:#F2EFE3}
 .hero-actions{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
-.hero-meta{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--font-round);font-size:.84rem;color:#C7C9E2;letter-spacing:.01em}
+.hero-meta{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--font-round);font-weight:500;font-size:.84rem;color:#C7C9E2;letter-spacing:.01em}
 .hero-meta span{display:inline-flex;align-items:center;gap:7px}
 .hero-meta svg{width:15px;height:15px;opacity:.85}
 
@@ -197,16 +199,16 @@ button{font:inherit}
 .furn-bed{left:3%;bottom:5%;width:35%}
 .room-otto{position:absolute;left:43%;bottom:5%;width:21%;height:auto;pointer-events:none;user-select:none;animation:otto-bob 5.6s ease-in-out infinite}
 @keyframes otto-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.2%)}}
-.room-caption{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 8px 2px;color:#E4E2F1;font-family:var(--font-round);font-size:.82rem;letter-spacing:.01em}
+.room-caption{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 8px 2px;color:#E4E2F1;font-family:var(--font-round);font-weight:500;font-size:.82rem;letter-spacing:.01em}
 .room-caption b{color:var(--butter);font-weight:500}
 .hero-furn-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;position:relative;z-index:2}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(250,247,240,.1);border:1px solid rgba(250,247,240,.18);color:#E9E7F4;font-family:var(--font-round);font-size:.78rem;line-height:1.3}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(250,247,240,.1);border:1px solid rgba(250,247,240,.18);color:#E9E7F4;font-family:var(--font-round);font-weight:500;font-size:.78rem;line-height:1.3}
 .chip .sw{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
 
 /* ============ sections ============ */
 .section{padding:64px 0 8px}
 @media (min-width:900px){.section{padding:96px 0 12px}}
-.kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-round);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-round);font-weight:500;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
 .kicker::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--green);opacity:.55}
 .sec-head{max-width:660px;margin-bottom:34px}
 .sec-head h2{margin-top:12px;font-size:clamp(1.65rem,4.4vw,2.55rem);color:var(--ink);text-wrap:balance}
@@ -221,10 +223,11 @@ button{font:inherit}
   .feature.flip .feature-text{order:2}
   .feature.flip .feature-visual{order:1}
 }
-.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:12px;background:var(--green-soft);color:var(--green);font-family:var(--font-round);font-size:.95rem;line-height:1}
-.tag{margin-top:14px;display:flex;align-items:center;gap:10px;font-family:var(--font-round);color:var(--green);font-size:.88rem;letter-spacing:.04em;line-height:1.4}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:12px;background:var(--green-soft);color:var(--green);font-family:var(--font-round);font-weight:500;font-size:.95rem;line-height:1}
+.tag{margin-top:14px;display:flex;align-items:center;gap:10px;font-family:var(--font-round);font-weight:500;color:var(--green);font-size:.88rem;letter-spacing:.04em;line-height:1.4}
 .feature-text h3{margin-top:8px;font-size:clamp(1.28rem,2.6vw,1.62rem);color:var(--ink)}
 .feature-text p.desc{margin-top:12px;color:var(--muted);font-size:.98rem;line-height:1.82}
+.feature-text p.desc b{font-weight:400;color:var(--ink)}
 .feature-visual{min-width:0}
 
 /* ---- question card (01) ---- */
@@ -232,24 +235,24 @@ button{font:inherit}
 .qhead{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px dashed rgba(62,80,56,.18)}
 .qavatar{width:52px;height:52px;flex:0 0 auto;border-radius:50%;background:var(--butter);display:grid;place-items:center;overflow:hidden;border:1px solid rgba(62,80,56,.12)}
 .qavatar img{width:44px;height:auto;margin-top:6px}
-.qhead b{display:block;font-family:var(--font-serif);font-size:1.06rem;color:var(--ink);line-height:1.3}
+.qhead b{display:block;font-family:var(--font-serif);font-weight:700;font-size:1.06rem;color:var(--ink);line-height:1.3}
 .qhead span{display:block;font-size:.8rem;color:var(--muted)}
 .qlist{display:grid;gap:2px;margin-top:6px}
 .qlist li{display:flex;flex-direction:column;gap:2px;padding:12px 4px;border-bottom:1px solid rgba(62,80,56,.08)}
 .qlist li:last-child{border-bottom:0;padding-bottom:4px}
-.q-time{font-family:var(--font-round);font-size:.76rem;letter-spacing:.04em;color:var(--green)}
+.q-time{font-family:var(--font-round);font-weight:500;font-size:.76rem;letter-spacing:.04em;color:var(--green)}
 .q-text{font-size:1.02rem;font-weight:700;color:var(--ink);line-height:1.5}
 .qnote{margin-top:10px;font-size:.78rem;color:var(--muted);line-height:1.6}
 
 /* ---- photo day card (02) ---- */
 .pcard{background:#FFFDF8;border:1px solid var(--line);border-radius:22px;padding:18px 16px;box-shadow:0 10px 26px rgba(62,80,56,.08)}
 .phead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
-.phead b{font-family:var(--font-serif);font-size:1.06rem;color:var(--ink)}
-.phead span{font-family:var(--font-round);font-size:.78rem;color:var(--muted)}
+.phead b{font-family:var(--font-serif);font-weight:700;font-size:1.06rem;color:var(--ink)}
+.phead span{font-family:var(--font-round);font-weight:500;font-size:.78rem;color:var(--muted)}
 .ptiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .ptile{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:9px 8px;color:#2B2A23}
 .ptile svg{position:absolute;right:6px;bottom:26px;width:44%;height:auto;opacity:.9}
-.ptile .ptime{position:relative;z-index:1;align-self:flex-start;font-family:var(--font-round);font-size:.7rem;line-height:1.2;padding:3px 7px;border-radius:999px;background:rgba(255,253,248,.82)}
+.ptile .ptime{position:relative;z-index:1;align-self:flex-start;font-family:var(--font-round);font-weight:500;font-size:.7rem;line-height:1.2;padding:3px 7px;border-radius:999px;background:rgba(255,253,248,.82)}
 .ptile .plabel{position:relative;z-index:1;font-family:var(--font-round);font-size:.8rem;font-weight:500;letter-spacing:.04em}
 .ptile.t1{background:linear-gradient(150deg,#FFE7A0 0%,#F8C98A 100%)}
 .ptile.t2{background:linear-gradient(150deg,#D5EBE3 0%,#9FD3C5 100%)}
@@ -264,17 +267,17 @@ button{font:inherit}
 
 /* ---- kakao chat card (04) ---- */
 .kcard{background:#FFFDF8;border:1px solid var(--line);border-radius:22px;padding:18px 16px;box-shadow:0 10px 26px rgba(62,80,56,.08)}
-.kbadge{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:var(--butter);border:1px solid #F0CF6E;color:#5B4300;font-family:var(--font-round);font-size:.76rem;line-height:1.3;letter-spacing:.01em}
+.kbadge{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:var(--butter);border:1px solid #F0CF6E;color:#5B4300;font-family:var(--font-round);font-weight:500;font-size:.76rem;line-height:1.3;letter-spacing:.01em}
 .kbadge::before{content:"";width:7px;height:7px;border-radius:50%;background:#E0A100;flex:0 0 auto}
 .khead{display:flex;align-items:center;gap:12px;padding:14px 0 12px;border-bottom:1px dashed rgba(62,80,56,.18)}
 .kavatar{width:46px;height:46px;flex:0 0 auto;border-radius:50%;background:var(--butter);display:grid;place-items:center;overflow:hidden;border:1px solid rgba(62,80,56,.12)}
 .kavatar img{width:38px;height:auto;margin-top:5px}
-.khead b{display:block;font-family:var(--font-serif);font-size:1.02rem;color:var(--ink);line-height:1.3}
+.khead b{display:block;font-family:var(--font-serif);font-weight:700;font-size:1.02rem;color:var(--ink);line-height:1.3}
 .khead span{display:block;font-size:.76rem;color:var(--muted)}
 .kmsgs{display:grid;gap:10px;padding:14px 0 4px}
 .kmsg{display:flex;align-items:flex-end;gap:8px;max-width:96%}
 .kmsg .bubble{display:block;padding:10px 13px;border-radius:16px;font-size:.92rem;line-height:1.55;color:var(--ink);border:1px solid rgba(62,80,56,.10)}
-.kmsg em{font-style:normal;font-family:var(--font-round);font-size:.68rem;color:var(--muted);flex:0 0 auto;white-space:nowrap}
+.kmsg em{font-style:normal;font-family:var(--font-round);font-weight:500;font-size:.68rem;color:var(--muted);flex:0 0 auto;white-space:nowrap}
 .kmsg.me{justify-self:end;flex-direction:row-reverse}
 .kmsg.me .bubble{background:var(--butter);border-color:#F0CF6E;border-bottom-right-radius:6px}
 .kmsg.otto .bubble{background:var(--green-soft);border-bottom-left-radius:6px}
@@ -289,12 +292,12 @@ button{font:inherit}
 .theme-demo{margin-top:24px;display:grid;gap:20px}
 @media (min-width:900px){.theme-demo{grid-template-columns:1.05fr .95fr;gap:34px;align-items:start}}
 .theme-stage{background:var(--cream);border:1px solid var(--line);border-radius:24px;padding:12px}
-.theme-current{display:flex;align-items:center;gap:9px;padding:10px 8px 2px;font-family:var(--font-round);font-size:.84rem;color:var(--muted)}
+.theme-current{display:flex;align-items:center;gap:9px;padding:10px 8px 2px;font-family:var(--font-round);font-weight:500;font-size:.84rem;color:var(--muted)}
 .theme-current b{color:var(--ink);font-weight:500}
 .theme-dot{width:16px;height:16px;border-radius:50%;flex:0 0 auto;border:1px solid rgba(0,0,0,.12);background:linear-gradient(180deg,#2F3D6B 0%,#2F3D6B 62%,#20294A 62%,#20294A 100%)}
 .switch-help{font-size:.86rem;color:var(--muted);line-height:1.7;margin-bottom:14px}
 .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:10px}
-.swatch{display:flex;flex-direction:column;align-items:center;gap:7px;padding:7px 7px 9px;border-radius:16px;border:2px solid transparent;background:#FFFDF8;box-shadow:0 4px 12px rgba(62,80,56,.06);color:var(--ink);font-family:var(--font-round);font-size:.78rem;line-height:1.3;letter-spacing:.01em;cursor:pointer;text-align:center;transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+.swatch{display:flex;flex-direction:column;align-items:center;gap:7px;padding:7px 7px 9px;border-radius:16px;border:2px solid transparent;background:#FFFDF8;box-shadow:0 4px 12px rgba(62,80,56,.06);color:var(--ink);font-family:var(--font-round);font-weight:500;font-size:.78rem;line-height:1.3;letter-spacing:.01em;cursor:pointer;text-align:center;transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease}
 .swatch:hover{transform:translateY(-2px)}
 .swatch img{width:100%;aspect-ratio:10/7;object-fit:cover;border-radius:10px;border:1px solid rgba(0,0,0,.06)}
 .swatch[aria-pressed="true"]{border-color:var(--green);box-shadow:0 0 0 3px rgba(62,80,56,.14)}
@@ -307,36 +310,16 @@ button{font:inherit}
 @media (min-width:900px){.extras{padding:34px 40px}}
 .extras h3{font-size:1.08rem;color:var(--ink)}
 .extras-grid{margin-top:16px;display:grid;gap:14px}
-@media (min-width:700px){.extras-grid{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:1000px){.extras-grid{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:700px){.extras-grid{grid-template-columns:repeat(3,1fr)}}
 .extra{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:#FFFDF8;border:1px solid rgba(62,80,56,.08)}
 .extra-ico{width:38px;height:38px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;background:var(--green-soft);color:var(--green)}
 .extra-ico svg{width:20px;height:20px}
-.extra b{display:block;font-size:.95rem;line-height:1.4;color:var(--ink)}
+.extra b{display:block;font-size:.95rem;font-weight:700;line-height:1.4;color:var(--ink)}
 .extra span{display:block;margin-top:3px;font-size:.82rem;line-height:1.6;color:var(--muted)}
 
 /* ---- shop ---- */
 .shop-hero{margin-top:6px;position:relative;border-radius:30px;overflow:hidden;background:linear-gradient(180deg,#E7F1F8 0%,#D5E7F3 100%);border:1px solid rgba(47,61,107,.10);box-shadow:var(--shadow)}
 .shop-hero img{width:100%;height:auto}
-.coin-bar{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:13px 16px;border-radius:18px;background:#FFFDF8;border:1px solid var(--line);font-size:.86rem;color:var(--muted)}
-.coin-bar b{color:var(--green);font-family:var(--font-round);font-weight:500;letter-spacing:.02em}
-.coin-t{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFEFA9,#F3C255);border:1.5px solid #D9A43C;color:#7A5410;font-family:var(--font-round);font-size:.68rem;line-height:1}
-.fish{margin-top:28px;display:grid;gap:22px}
-@media (min-width:900px){.fish{grid-template-columns:.92fr 1.08fr;gap:40px;align-items:center}}
-.fish-copy h3{font-size:clamp(1.3rem,2.8vw,1.72rem);color:var(--ink);text-wrap:balance}
-.fish-copy .fish-quote{margin-top:16px;padding:14px 18px;border-left:4px solid var(--butter-deep);background:#FFFDF8;border-radius:0 16px 16px 0;font-family:var(--font-serif);font-size:1.03rem;color:var(--ink)}
-.fish-facts{margin-top:16px;display:grid;gap:8px;font-size:.92rem;color:var(--muted);line-height:1.7}
-.fish-facts li{display:flex;gap:9px}
-.fish-facts li::before{content:"";flex:0 0 auto;width:7px;height:7px;margin-top:.55em;border-radius:50%;background:var(--butter-deep)}
-.fish-pics{display:grid;gap:14px}
-@media (min-width:600px){.fish-pics{grid-template-columns:1fr 1fr}}
-.pic-card{margin:0;background:#FFFDF8;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 10px 26px rgba(47,61,107,.08)}
-.pic-card img{width:100%;height:auto}
-.pic-card figcaption{padding:12px 14px 14px;font-family:var(--font-round);font-size:.82rem;color:var(--muted);line-height:1.5}
-.pic-card figcaption b{display:block;color:var(--ink);font-weight:500;font-size:.9rem}
-.shop-cats{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
-.cat{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:#FFFDF8;border:1px solid var(--line);font-family:var(--font-round);font-size:.84rem;color:var(--ink);line-height:1.3}
-.cat i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .shop-note{margin-top:14px;font-size:.8rem;color:var(--muted)}
 
 /* ---- launch ---- */
@@ -353,19 +336,19 @@ button{font:inherit}
 .launch-grid{margin-top:28px;display:grid;gap:18px}
 @media (min-width:900px){.launch-grid{grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}}
 .event-card{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:24px 22px;border-radius:24px;background:var(--butter);color:#1B2450;box-shadow:0 14px 32px rgba(8,12,36,.24)}
-.event-card .ev-tag{align-self:flex-start;font-family:var(--font-round);font-size:.78rem;letter-spacing:.08em;padding:5px 11px;border-radius:999px;background:rgba(27,36,80,.1)}
+.event-card .ev-tag{align-self:flex-start;font-family:var(--font-round);font-weight:500;font-size:.78rem;letter-spacing:.08em;padding:5px 11px;border-radius:999px;background:rgba(27,36,80,.1)}
 .event-card h3{font-size:clamp(1.24rem,2.5vw,1.5rem);color:#1B2450}
 .event-card p{font-size:.93rem;line-height:1.75;color:#2B3357}
 .event-card .btn{align-self:flex-start;margin-top:6px;background:#1B2450;color:#FAF6EA;box-shadow:none}
 .event-card .btn:hover{background:#232F63}
 .plan-box{padding:22px 20px;border-radius:24px;background:rgba(250,247,240,.08);border:1px solid rgba(250,247,240,.18)}
 .plan-box h3{font-size:1.05rem;color:#FAF6EA;font-family:var(--font-body);font-weight:700;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.plan-box h3 span{font-family:var(--font-round);font-size:.76rem;color:#C3C6E2;font-weight:400}
+.plan-box h3 span{font-family:var(--font-round);font-size:.76rem;color:#C3C6E2;font-weight:500}
 .plans{margin-top:14px;display:grid;gap:10px}
 .plan{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:13px 15px;border-radius:16px;background:rgba(250,247,240,.08)}
 .plan .pname{font-weight:700;font-size:.95rem;color:#FAF6EA}
 .plan .pname small{display:block;font-weight:400;font-size:.78rem;color:#C3C6E2;margin-top:2px;line-height:1.5}
-.plan .pprice{font-family:var(--font-round);font-size:.9rem;color:var(--butter);white-space:nowrap;text-align:right;line-height:1.45}
+.plan .pprice{font-family:var(--font-round);font-weight:500;font-size:.9rem;color:var(--butter);white-space:nowrap;text-align:right;line-height:1.45}
 .plan .pprice small{display:block;font-size:.72rem;color:#C3C6E2}
 .plan-foot{margin-top:12px;font-size:.76rem;color:#B9BCD8;line-height:1.65}
 @media (max-width:560px){.plan{flex-wrap:wrap;gap:2px 12px}.plan .pprice{width:100%;text-align:left}.plan .pprice small{display:inline;margin-left:4px}}
@@ -389,11 +372,11 @@ button{font:inherit}
 .footer-brand{display:flex;align-items:center;gap:12px}
 .footer-brand .brand-icon{width:44px;height:44px;border-radius:14px}
 .footer-brand b{display:block;font-family:var(--font-word);font-weight:600;font-size:1.7rem;letter-spacing:.04em;line-height:1.05;color:var(--indigo)}
-.footer-brand span{display:block;font-family:var(--font-round);font-size:.86rem;color:var(--muted);margin-top:2px}
+.footer-brand span{display:block;font-family:var(--font-round);font-weight:500;font-size:.86rem;color:var(--muted);margin-top:2px}
 .footer-links{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.9rem}
-.footer-links a{color:var(--ink);text-decoration:none;font-weight:600;border-bottom:1px solid transparent;transition:border-color .15s,color .15s}
+.footer-links a{color:var(--ink);text-decoration:none;font-weight:700;border-bottom:1px solid transparent;transition:border-color .15s,color .15s}
 .footer-links a:hover{color:var(--green);border-color:var(--green)}
-.footer-bottom{margin-top:28px;padding-top:18px;border-top:1px solid rgba(62,80,56,.14);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-family:var(--font-round);font-size:.8rem;color:var(--muted)}
+.footer-bottom{margin-top:28px;padding-top:18px;border-top:1px solid rgba(62,80,56,.14);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-family:var(--font-round);font-weight:500;font-size:.8rem;color:var(--muted)}
 
 /* ---- motion ---- */
 @media (prefers-reduced-motion:reduce){
@@ -602,7 +585,7 @@ button{font:inherit}
             </div>
             <div class="kmsgs">
               <div class="kmsg me"><span class="bubble">오늘 친구랑 카페 갔어</span><em>오후 2:12</em></div>
-              <div class="kmsg otto"><span class="bubble">오, 무슨 마셨어요? 오늘 사진도 보여줘요.</span><em>오후 2:12</em></div>
+              <div class="kmsg otto"><span class="bubble">친구랑 카페 나들이라니 좋은 하루네요~ 🐧 뭐 마셨는지 저에게 살짝 알려 줄래요?</span><em>오후 2:12</em></div>
               <div class="kmsg me"><span class="bubble">말차 라떼! 사진도 찍었어</span><em>오후 2:13</em></div>
             </div>
             <p class="knote">보기용 예시 대화예요. 카카오톡 연동은 출시 전까지 준비하고 있어요.</p>
@@ -674,10 +657,6 @@ button{font:inherit}
             <div><b>걸음 수 · 날씨</b><span>하루의 걸음 수와 그날의 날씨를 나란히 남겨요.</span></div>
           </div>
           <div class="extra">
-            <span class="extra-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3a9 9 0 0 1 9 9"/><path d="M17 6.2A12 12 0 0 1 21 12"/><path d="M12 21a9 9 0 0 1-9-9"/><path d="M7 17.8A12 12 0 0 1 3 12"/></svg></span>
-            <div><b>걱정 블랙홀</b><span>머릿속 걱정을 적어 블랙홀에 던져 넣고 잊어버려요.</span></div>
-          </div>
-          <div class="extra">
             <span class="extra-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h9a2.5 2.5 0 0 1 2.5 2.5v12.5H7.5A2.5 2.5 0 0 0 5 22z"/><path d="M16.5 7H19v12.5h-2.5"/><path d="M8.5 9h5M8.5 12.5h5"/></svg></span>
             <div><b>PDF 일기책</b><span>쌓인 기록을 한 권의 일기책으로 엮어 저장해요.</span></div>
           </div>
@@ -693,49 +672,13 @@ button{font:inherit}
     <div class="sec-head">
       <span class="kicker">Igloo Shop</span>
       <h2 id="shop-title">오토의 이글루 상점</h2>
-      <p class="lead">하루하루 기록을 남기면 토링이 차곡차곡 쌓여요. 모은 토링으로 방을 꾸미고, 눈 내리는 이글루 상점에서 오토와 손님들을 만나요.</p>
+      <p class="lead">이글루 상점에는 생선가게, 오토 꾸미기, 가구, 아이템 뽑기, PDF 테마가 있어요.</p>
     </div>
 
     <figure class="shop-hero" style="margin:0">
       <img src="./assets/store-igloo.webp" width="1600" height="533" loading="lazy" alt="눈 내리는 이글루 상점 카운터에 서서 웃고 있는 오토. 카운터 위에는 생선 접시와 유리병이 놓여 있어요.">
     </figure>
 
-    <p class="coin-bar">
-      <span class="coin-t" aria-hidden="true">T</span>
-      <b>토링</b>은 오토어리 안에서 쓰는 동그란 재화예요. 질문에 답하면 10토링, 사진을 남기면 20토링, 자유 기록을 남기면 3토링이 쌓여요. (하루 최대 65토링)
-    </p>
-
-    <div class="fish">
-      <div class="fish-copy">
-        <p class="tag">생선가게</p>
-        <h3>이글루 앞 작은 생선가게</h3>
-        <p class="fish-quote">"일·수요일에는 생선을 사고, 다른 날에는 파세요."</p>
-        <ul class="fish-facts">
-          <li>일요일과 수요일에는 오토가 잡아 온 생선을 살 수 있어요.</li>
-          <li>다른 요일에는 고양이 손님 Roy에게 생선을 팔 수 있어요.</li>
-          <li>매입 가격은 매일 자정과 정오에 바뀌어요.</li>
-          <li>산 날의 다음 날부터 다음 구매일 전날까지 팔 수 있어요.</li>
-        </ul>
-      </div>
-      <div class="fish-pics">
-        <figure class="pic-card">
-          <img src="./assets/market-buy.webp" width="1200" height="638" loading="lazy" alt="둥근 밤하늘 창문이 있는 가게에서 웃고 있는 오토. 카운터에 생선 접시가 놓여 있어요.">
-          <figcaption><b>일·수요일</b>오토에게서 생선을 사요</figcaption>
-        </figure>
-        <figure class="pic-card">
-          <img src="./assets/market-sell.webp" width="1200" height="638" loading="lazy" alt="초록 모자와 동그란 안경을 쓴 고양이 Roy가 카운터 앞에 앉아 있어요.">
-          <figcaption><b>다른 요일</b>Roy에게 생선을 팔아요</figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <div class="shop-cats" aria-label="상점 종류">
-      <span class="cat"><i style="background:#8FC7E8" aria-hidden="true"></i>생선가게</span>
-      <span class="cat"><i style="background:#F2A55F" aria-hidden="true"></i>오토 꾸미기</span>
-      <span class="cat"><i style="background:#A9C29B" aria-hidden="true"></i>가구</span>
-      <span class="cat"><i style="background:#F3C255" aria-hidden="true"></i>아이템 뽑기</span>
-      <span class="cat"><i style="background:#B9AED8" aria-hidden="true"></i>PDF 테마</span>
-    </div>
     <p class="shop-note">상점의 구성과 가격은 출시 전까지 다듬어지고 있어요.</p>
   </div>
 </section>
