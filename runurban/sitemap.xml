@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 송도런 (RUN URBAN : SONGDO) 공식 안내 페이지 — 예정 주소(배포 후보 A): https://autorysupport-bot.github.io/runurban/ -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://autorysupport-bot.github.io/runurban/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

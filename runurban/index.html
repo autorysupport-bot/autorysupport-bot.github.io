@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!--
+  송도런 (RUN URBAN : SONGDO) 공식 안내 1페이지
+  ────────────────────────────────────────────────────────────────
+  배포 후보 A (권장): https://autorysupport-bot.github.io/runurban/
+      · 기존 autorysupport-bot.github.io 리포의 runurban/ 폴더에 privacy.html 과 나란히 올림
+  배포 후보 B (별도 repo): https://autorysupport-bot.github.io/songdorun/
+      · 새 공개 repo(songdorun) → GitHub Pages → /songdorun/ 경로
+
+  ❗ 아래 URL 은 후보 A 기준으로 적어 두었습니다.
+     다른 주소로 배포하면 다음 자리를 새 주소로 바꾸세요.
+     1) <link rel="canonical">          2) og:url
+     3) og:image                        4) twitter:image
+     5) JSON-LD 의 url / @id / image    6) sitemap.xml · robots.txt · llms.txt
+  ────────────────────────────────────────────────────────────────
+-->
+
+<title>송도런 — 송도 1~8공구 걷기·러닝 대항전 앱 | RUN URBAN : SONGDO</title>
+<meta name="description" content="송도런(RUN URBAN: SONGDO)은 인천 연수구 송도국제도시 1~8공구 걷기·러닝 대항전 앱. 만보기·러닝 기록이 공구 점수에 합산되고, 참여 인원 목표 달성 시 동네 카페 제휴 혜택 오픈 예정. 무료 · Android 2027.01.10 · iOS 2027.01 출시 예정.">
+<meta name="keywords" content="송도런, RUN URBAN, SONGDO RUN, 송도 러닝 앱, 송도 걷기 앱, 송도 만보기, 송도 1~8공구, 송도국제도시, 연수구 러닝, 송도 크루 리그, 송도 제휴 혜택, kr.runurban.app">
+<meta name="author" content="MomentYu">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#091A2E">
+<meta name="color-scheme" content="light">
+<meta name="application-name" content="송도런">
+<meta name="apple-mobile-web-app-title" content="송도런">
+<meta name="geo.region" content="KR-28">
+<meta name="geo.placename" content="인천광역시 연수구 송도국제도시">
+
+<link rel="canonical" href="https://autorysupport-bot.github.io/runurban/">
+<link rel="alternate" type="text/plain" href="./llms.txt" title="송도런 llms.txt (AI 검색용 요약)">
+
+<!-- Open Graph (카카오톡·슬랙 등 미리보기) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="송도런 (RUN URBAN : SONGDO)">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://autorysupport-bot.github.io/runurban/">
+<meta property="og:title" content="송도런 — 송도 1~8공구 걷기·러닝 대항전 앱">
+<meta property="og:description" content="뛰기만 했는데, 우리 공구도 이기고 동네 쿠폰도 받는다고? 송도 1~8공구 걷기·러닝 대항전 송도런. 무료 · 2027년 1월 10일 Google Play 출시 예정.">
+<meta property="og:image" content="https://autorysupport-bot.github.io/runurban/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="딥 미드나잇 네이비 배경에 송도 1~8공구 엠블럼과 '송도 1~8공구 걷기·러닝 대항전' 문구, 출시 예정일과 공식 인스타그램이 담긴 공식 이미지">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="송도런 — 송도 1~8공구 걷기·러닝 대항전 앱">
+<meta name="twitter:description" content="송도 1~8공구 걷기·러닝 대항전 송도런. 무료 · 2027년 1월 10일 Google Play 출시 예정 · iOS 2027년 1월 중.">
+<meta name="twitter:image" content="https://autorysupport-bot.github.io/runurban/og-image.png">
+
+<link rel="icon" href="./assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<link rel="manifest" href="./site.webmanifest">
+
+<style>
+/* ───────────── 폰트 (OFL 오픈 라이선스, 이 페이지 글자만 골라 담은 서브셋) ───────────── */
+@font-face{font-family:'Pretendard';src:url('./assets/fonts/pretendard-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('./assets/fonts/pretendard-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('./assets/fonts/pretendard-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('./assets/fonts/pretendard-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('./assets/fonts/pretendard-800.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:'Noto Serif KR';src:url('./assets/fonts/noto-serif-kr-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('./assets/fonts/playfair-display-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('./assets/fonts/playfair-display-800.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
+
+/* ───────────── 토큰 ───────────── */
+:root{
+  --navy:#091A2E;
+  --navy-deep:#06121F;
+  --navy-soft:#0E2540;
+  --marine:#1B4965;
+  --marine-soft:#2A5F80;
+  --cream:#F6F3EC;
+  --cream-2:#EFEADD;
+  --paper:#FCFAF4;
+  --gold:#E4C170;
+  --gold-soft:#F0D79A;
+  --gold-ink:#866420;
+  --ink:#10202F;
+  --ink-soft:#3F4E5D;
+  --muted:#5D6C7B;
+  --muted-navy:#A9BCCE;
+  --hair:rgba(16,32,47,.12);
+  --hair-navy:rgba(228,193,112,.22);
+  --sans:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  --serif:'Noto Serif KR','AppleMyungjo','Nanum Myeongjo',serif;
+  --display:'Playfair Display','Noto Serif KR',Georgia,serif;
+  --r-lg:26px;
+  --r-md:20px;
+  --shadow:0 24px 60px rgba(9,26,46,.14);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.72;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+ul,ol{margin:0;padding:0;list-style:none}
+p{margin:0}
+h1,h2,h3{margin:0}
+::selection{background:var(--gold);color:var(--navy)}
+
+.wrap{width:min(1200px,calc(100% - 48px));margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--gold);color:var(--navy);padding:10px 16px;z-index:100;border-radius:0 0 12px 0;font-weight:700}
+.skip:focus{left:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.nw{white-space:nowrap}
+
+/* ───────────── 헤더 ───────────── */
+.site-header{position:sticky;top:0;z-index:60;background:rgba(9,26,46,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(228,193,112,.18)}
+.site-header .wrap{display:flex;align-items:center;gap:20px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.brand img{width:40px;height:40px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.brand-txt strong{display:block;font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.15;color:var(--cream)}
+.brand-txt span{display:block;font-family:var(--display);font-size:9.5px;font-weight:700;letter-spacing:.24em;color:var(--gold);margin-top:3px}
+.nav{display:flex;gap:30px;margin-left:auto}
+.nav a{color:#D3DEEA;text-decoration:none;font-size:14.5px;font-weight:500;letter-spacing:-.01em;transition:color .2s}
+.nav a:hover,.nav a:focus-visible{color:var(--gold)}
+.header-cta{margin-left:8px}
+
+/* ───────────── 버튼 ───────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;font-family:var(--sans);font-size:15px;font-weight:700;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;transition:transform .2s ease,background .2s ease,border-color .2s ease,color .2s ease;cursor:pointer;border:1px solid transparent}
+.btn .arr{font-family:var(--sans);font-weight:600;font-size:.95em;transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:var(--navy);box-shadow:0 10px 26px rgba(228,193,112,.22)}
+.btn-gold:hover,.btn-gold:focus-visible{background:var(--gold-soft);transform:translateY(-2px)}
+.btn-ghost{color:var(--cream);border-color:rgba(246,243,236,.3);background:rgba(246,243,236,.03)}
+.btn-ghost:hover,.btn-ghost:focus-visible{border-color:var(--gold);color:var(--gold)}
+.btn-sm{height:40px;padding:0 16px;font-size:13.5px}
+.btn-lg{height:54px;padding:0 28px;font-size:16px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ───────────── 히어로 ───────────── */
+.hero{position:relative;overflow:hidden;background-color:var(--navy);color:var(--cream);
+  background-image:
+    radial-gradient(52% 62% at 82% 8%, rgba(27,73,101,.95), transparent 72%),
+    radial-gradient(42% 46% at 4% 100%, rgba(27,73,101,.6), transparent 70%),
+    linear-gradient(to right, rgba(246,243,236,.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(246,243,236,.04) 1px, transparent 1px);
+  background-size:auto,auto,96px 96px,96px 96px;
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center;padding:52px 0 46px}
+.hero-copy{min-width:0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;letter-spacing:.1em;color:var(--gold);border:1px solid rgba(228,193,112,.38);border-radius:999px;padding:7px 16px;background:rgba(9,26,46,.35)}
+.eyebrow i{width:6px;height:6px;background:var(--gold);display:inline-block;transform:rotate(45deg)}
+.hero h1{margin:26px 0 0;font-family:var(--serif);font-weight:700;font-size:clamp(2.0rem,3.85vw,3.15rem);line-height:1.3;letter-spacing:-.025em;color:#FBF8F1}
+.h1-pre{display:flex;align-items:center;gap:12px;font-family:var(--sans);font-weight:600;font-size:.3em;letter-spacing:.04em;color:var(--gold);margin-bottom:16px;line-height:1.4}
+.h1-pre::before{content:"";width:26px;height:1px;background:var(--gold);flex:none}
+.hero h1 em{font-style:normal;color:var(--gold);position:relative;white-space:nowrap}
+.hero-lead{margin-top:24px;max-width:33em;font-size:clamp(1rem,1.25vw,1.125rem);line-height:1.78;color:#C6D3E1;letter-spacing:-.01em}
+.hero-lead strong{color:var(--cream);font-weight:700}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero-note{display:flex;align-items:flex-start;gap:9px;margin-top:22px;font-size:13.5px;color:#93A9BE;line-height:1.55}
+.hero-note i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:7px}
+.hero-note b{color:var(--gold);font-weight:700}
+
+/* 엠블럼 보드 */
+.hero-art{position:relative;min-width:0}
+.board{position:relative;margin:0;background:linear-gradient(165deg,#FBF8F1 0%,#F0E9D9 100%);border:1px solid rgba(228,193,112,.6);border-radius:28px;padding:26px 26px 22px;color:var(--marine);box-shadow:0 34px 90px rgba(0,0,0,.5),0 2px 0 rgba(255,255,255,.35) inset}
+.board-head{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;font-weight:700;letter-spacing:.17em;color:var(--marine);padding-bottom:16px;border-bottom:1px solid rgba(27,73,101,.16)}
+.board-head .en{font-family:var(--display);letter-spacing:.13em;font-weight:800;font-size:12px}
+.board-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px;padding:20px 2px 12px}
+.board-grid img{width:100%;max-width:112px;height:auto;margin-inline:auto;filter:drop-shadow(0 10px 14px rgba(9,26,46,.22))}
+.board-foot{display:flex;align-items:center;gap:14px;justify-content:center;font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--marine);padding-top:14px;border-top:1px solid rgba(27,73,101,.16)}
+.board-foot::before,.board-foot::after{content:"";height:1px;width:34px;background:rgba(27,73,101,.28)}
+.board-flag{position:absolute;top:-17px;right:26px;background:var(--gold);color:var(--navy);font-size:12.5px;font-weight:800;letter-spacing:.02em;padding:8px 15px;border-radius:999px;box-shadow:0 12px 26px rgba(0,0,0,.35);white-space:nowrap}
+.board-free{position:absolute;left:-18px;bottom:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;width:78px;height:78px;border-radius:50%;background:var(--navy);border:1.5px solid var(--gold);color:var(--gold);box-shadow:0 16px 34px rgba(0,0,0,.4)}
+.board-free b{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.1}
+.board-free span{font-size:9px;font-weight:700;letter-spacing:.2em;color:#C9D5E2;margin-top:3px}
+
+/* 신뢰 스트립 */
+.trust{position:relative;border-top:1px solid var(--hair-navy);background:rgba(6,18,31,.55)}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust-item{padding:26px 26px 28px;border-left:1px solid rgba(246,243,236,.08)}
+.trust-item:first-child{border-left:0;padding-left:0}
+.trust-item strong{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.2;color:var(--cream);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.trust-item span{display:block;margin-top:6px;font-size:13px;color:#8DA3B8;letter-spacing:-.01em}
+
+/* ───────────── 공통 섹션 ───────────── */
+.section{padding:110px 0;position:relative}
+.sec-head{max-width:760px;margin-bottom:52px}
+.sec-num{display:flex;align-items:center;gap:12px;font-family:var(--display);font-size:12.5px;font-weight:700;letter-spacing:.17em;color:var(--gold-ink)}
+.sec-num::before{content:"";width:28px;height:1px;background:currentColor;flex:none}
+.sec-num.on-dark{color:var(--gold)}
+h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.75rem,3.2vw,2.6rem);line-height:1.3;letter-spacing:-.025em;margin:16px 0 0;color:var(--ink)}
+h2 em{font-style:normal;color:var(--marine)}
+.sec-lead{margin-top:18px;font-size:clamp(1rem,1.3vw,1.1rem);line-height:1.78;color:var(--ink-soft);letter-spacing:-.01em}
+.section-navy{background-color:var(--navy);color:var(--cream);
+  background-image:
+    radial-gradient(50% 48% at 88% 0%, rgba(27,73,101,.9), transparent 72%),
+    radial-gradient(40% 40% at 0% 100%, rgba(27,73,101,.5), transparent 70%),
+    linear-gradient(to right, rgba(246,243,236,.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(246,243,236,.035) 1px, transparent 1px);
+  background-size:auto,auto,96px 96px,96px 96px;
+}
+.section-navy h2{color:#FBF8F1}
+.section-navy h2 em{color:var(--gold)}
+.section-navy .sec-lead{color:#B4C4D4}
+.section-cream-2{background:var(--cream-2)}
+section[id]{scroll-margin-top:88px}
+
+/* 카드 */
+.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cards-2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:var(--paper);border:1px solid var(--hair);border-radius:var(--r-md);padding:28px 26px 30px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:rgba(27,73,101,.28)}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
+.card .num{font-family:var(--display);font-size:15px;font-weight:700;letter-spacing:.06em;color:var(--gold-ink)}
+.ico{width:48px;height:48px;border-radius:15px;background:var(--marine);color:var(--gold);display:grid;place-items:center;flex:none}
+.ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.16rem;font-weight:700;letter-spacing:-.015em;line-height:1.4;color:var(--ink)}
+.card p{margin-top:10px;font-size:15.2px;line-height:1.72;color:var(--ink-soft);letter-spacing:-.01em}
+
+/* 1~8공구 스트립 */
+.districts{margin-top:48px;padding-top:36px;border-top:1px solid var(--hair)}
+.districts-head{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700;letter-spacing:.2em;color:var(--marine);margin-bottom:24px}
+.districts-head .en{font-family:var(--display)}
+.districts-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:14px}
+.district{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 8px 14px;border-radius:16px;background:linear-gradient(180deg,rgba(27,73,101,.05),rgba(27,73,101,.0));border:1px solid rgba(27,73,101,.1)}
+.district img{width:100%;max-width:86px;height:auto;filter:drop-shadow(0 8px 12px rgba(9,26,46,.18))}
+.district span{font-size:13px;font-weight:700;color:var(--marine);letter-spacing:.02em}
+
+/* ───────────── 02 제휴 혜택 게이지 ───────────── */
+.benefit-grid{display:grid;grid-template-columns:.94fr 1.06fr;gap:56px;align-items:center}
+.benefit-points{margin-top:30px;display:grid;gap:14px}
+.benefit-points li{position:relative;padding-left:22px;font-size:15px;line-height:1.65;color:#B4C4D4}
+.benefit-points li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.benefit-points b{color:var(--cream);font-weight:700}
+.gauge{background:linear-gradient(180deg,rgba(27,73,101,.55),rgba(9,26,46,.72));border:1px solid rgba(228,193,112,.42);border-radius:28px;padding:32px 32px 28px;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.gauge-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:34px}
+.gauge-head strong{font-size:17px;font-weight:700;color:#FBF8F1;letter-spacing:-.01em}
+.chip-soon{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--navy);background:var(--gold);border-radius:999px;padding:5px 13px;white-space:nowrap}
+.gauge-steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gauge-steps::before{content:"";position:absolute;left:12.5%;right:12.5%;top:23px;height:2px;background:linear-gradient(90deg,rgba(228,193,112,.28) 0%,rgba(228,193,112,.55) 55%,var(--gold) 100%);border-radius:2px}
+.gauge-steps li{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center}
+.gauge-steps .dot{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--navy);border:1.5px solid rgba(228,193,112,.65);color:var(--gold);font-family:var(--display);font-size:15px;font-weight:700;margin-bottom:14px}
+.gauge-steps .g-stage{font-size:12.5px;font-weight:600;letter-spacing:.06em;color:#9FB4C8}
+.gauge-steps .g-val{display:block;margin-top:3px;font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.3;color:#FBF8F1;letter-spacing:-.01em}
+.gauge-steps .is-goal .dot{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.gauge-steps .is-goal .g-stage{color:var(--gold)}
+.gauge-steps .is-goal .g-val{font-size:17px;color:var(--gold);line-height:1.35}
+.gauge-note{margin-top:28px;padding-top:18px;border-top:1px solid rgba(246,243,236,.12);font-size:13px;line-height:1.65;color:#8FA5BA}
+
+/* ───────────── 03 함께 쓰는 기능 ───────────── */
+.feat{display:flex;flex-direction:column}
+.feat-top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.plan{font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--marine);border:1px solid rgba(27,73,101,.3);border-radius:999px;padding:4px 11px;background:rgba(27,73,101,.05)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:-.01em;color:var(--marine);background:rgba(27,73,101,.06);border:1px solid rgba(27,73,101,.14);border-radius:999px;padding:7px 13px 7px 10px}
+.tag i{width:9px;height:9px;background:var(--gold);display:inline-block;flex:none}
+.tag i.ci{border-radius:50%}
+.tag i.di{transform:rotate(45deg);background:var(--marine-soft)}
+.tag i.tri{clip-path:polygon(50% 0,100% 100%,0 100%);background:var(--gold-ink)}
+.tag i.sq{border-radius:2px;background:var(--marine)}
+
+/* ───────────── 04 출시 일정 ───────────── */
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tl{position:relative;background:rgba(27,73,101,.32);border:1px solid rgba(228,193,112,.24);border-radius:22px;padding:30px 28px 30px}
+.tl .when{font-family:var(--display);font-size:26px;font-weight:700;letter-spacing:.01em;color:var(--gold);line-height:1.2;font-variant-numeric:tabular-nums}
+.tl h3{margin-top:14px;font-family:var(--sans);font-size:19px;font-weight:700;letter-spacing:-.015em;color:#FBF8F1;line-height:1.4}
+.tl p{margin-top:8px;font-size:15px;line-height:1.68;color:#AFC0D2}
+.tl-now{background:linear-gradient(180deg,rgba(228,193,112,.16),rgba(27,73,101,.3));border-color:var(--gold)}
+
+.store{display:flex;align-items:center;gap:24px;margin-top:26px;padding:26px 30px;border-radius:24px;background:linear-gradient(165deg,#FBF8F1,#EFE8D8);color:var(--ink);box-shadow:0 26px 60px rgba(0,0,0,.35)}
+.store>img{width:84px;height:84px;border-radius:22px;box-shadow:0 10px 24px rgba(9,26,46,.28);flex:none}
+.store-info{min-width:0}
+.store-kicker{font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--gold-ink)}
+.store-info h3{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.3}
+.store-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:13.5px;color:var(--muted)}
+.store-meta b{color:var(--marine);font-weight:700}
+.store .btn{margin-left:auto;flex:none}
+.launch-note{margin-top:22px;font-size:13px;line-height:1.7;color:#8FA5BA}
+.launch-note a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+
+/* ───────────── 05 FAQ ───────────── */
+.faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 20px;align-items:start}
+.faq{background:var(--paper);border:1px solid var(--hair);border-radius:20px;padding:24px 26px 26px}
+.faq h3{display:flex;gap:12px;font-size:17px;font-weight:700;letter-spacing:-.015em;line-height:1.5;color:var(--ink)}
+.faq .q{flex:none;font-family:var(--display);font-weight:800;font-size:18px;line-height:1.45;color:var(--gold-ink)}
+.faq p{margin-top:10px;font-size:15.2px;line-height:1.74;color:var(--ink-soft);letter-spacing:-.01em}
+.faq p a{color:var(--marine);text-decoration:underline;text-underline-offset:3px}
+
+/* ───────────── 06 핵심 요약 표 ───────────── */
+.fact-card{background:var(--paper);border:1px solid var(--hair);border-radius:26px;overflow:hidden;box-shadow:0 18px 50px rgba(9,26,46,.06)}
+.fact-table{width:100%;border-collapse:collapse;text-align:left}
+.fact-table caption{padding:24px 30px 18px;text-align:left;font-family:var(--display);font-size:12.5px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);border-bottom:1px solid rgba(9,26,46,.08)}
+.fact-table th,.fact-table td{padding:17px 30px;vertical-align:top;border-top:1px solid rgba(9,26,46,.07);font-size:15.3px;line-height:1.68}
+.fact-table tr:first-child th,.fact-table tr:first-child td{border-top:0}
+.fact-table th{width:170px;font-weight:700;color:var(--marine);letter-spacing:-.01em;white-space:nowrap;background:rgba(27,73,101,.045)}
+.fact-table td{color:var(--ink-soft);letter-spacing:-.01em}
+.fact-table td strong{color:var(--ink);font-weight:700}
+.fact-table td a{color:var(--marine);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.fact-table td .sub{display:block;margin-top:2px;color:var(--muted);font-size:13.5px}
+
+/* ───────────── 푸터 ───────────── */
+.site-footer{background:var(--navy-deep);color:#8EA3B8;padding:60px 0 44px;border-top:1px solid var(--hair-navy)}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:36px;flex-wrap:wrap}
+.foot-brand{display:flex;align-items:center;gap:16px;text-decoration:none}
+.foot-brand img{width:60px;height:60px;border-radius:14px;flex:none;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.foot-brand strong{display:block;font-size:19px;font-weight:800;color:var(--cream);letter-spacing:-.01em;line-height:1.3}
+.foot-brand span{display:block;margin-top:3px;font-family:var(--display);font-size:10.5px;font-weight:700;letter-spacing:.2em;color:var(--gold)}
+.foot-brand em{display:block;margin-top:8px;font-style:normal;font-size:13px;color:#8EA3B8}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px}
+.foot-links a{color:#C9D6E3;text-decoration:none}
+.foot-links a:hover{color:var(--gold)}
+.foot-legal{margin-top:36px;padding-top:22px;border-top:1px solid rgba(246,243,236,.1);font-size:12.5px;line-height:1.85;color:#6D8298}
+.foot-legal p+p{margin-top:4px}
+
+/* ───────────── 스크롤 등장 ───────────── */
+[data-reveal]{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+[data-reveal].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  [data-reveal]{opacity:1;transform:none;transition:none}
+  .btn,.card{transition:none}
+}
+
+/* ───────────── 반응형 ───────────── */
+@media (max-width:1080px){
+  .nav{display:none}
+  .header-cta{margin-left:auto}
+  .hero-grid{grid-template-columns:1fr;gap:44px;padding:56px 0 64px}
+  .hero-copy{max-width:640px}
+  .hero-art{max-width:560px;margin-inline:auto;width:100%}
+  .benefit-grid{grid-template-columns:1fr;gap:44px}
+  .districts-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:860px){
+  .section{padding:78px 0}
+  .sec-head{margin-bottom:36px}
+  .cards-3{grid-template-columns:1fr}
+  .cards-2{grid-template-columns:1fr}
+  .timeline{grid-template-columns:1fr}
+  .faq-grid{grid-template-columns:1fr}
+  .trust-grid{grid-template-columns:repeat(2,1fr)}
+  .trust-item{padding:22px 20px 24px;border-left:0;border-top:1px solid rgba(246,243,236,.08)}
+  .trust-item:nth-child(-n+2){border-top:0}
+  .trust-item:nth-child(even){border-left:1px solid rgba(246,243,236,.08)}
+  .trust-item:first-child{padding-left:20px}
+  .store{flex-wrap:wrap;gap:18px;padding:24px}
+  .store .btn{margin-left:0;width:100%}
+  .store-info h3{font-size:22px}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 36px)}
+  .site-header .wrap{height:62px;gap:10px}
+  .brand img{width:34px;height:34px;border-radius:10px}
+  .brand-txt strong{font-size:16px}
+  .brand-txt span{font-size:8.5px;letter-spacing:.2em}
+  .hero-grid{padding:44px 0 52px}
+  .hero h1{font-size:clamp(1.9rem,8.6vw,2.35rem);line-height:1.32}
+  .h1-pre{font-size:.31em;gap:9px;margin-bottom:13px}
+  .h1-pre::before{width:18px}
+  .eyebrow{font-size:11.5px;padding:6px 13px;letter-spacing:.06em}
+  .hero-lead{margin-top:20px;font-size:16px}
+  .hero-cta{margin-top:26px;gap:10px}
+  .hero-cta .btn{flex:1 1 100%;height:52px}
+  .board{padding:20px 18px 16px;border-radius:22px}
+  .board-grid{gap:10px 6px;padding:16px 0 8px}
+  .board-head{font-size:9.5px;letter-spacing:.12em}
+  .board-head .en{font-size:10px}
+  .board-flag{right:16px;top:-14px;font-size:11px;padding:6px 12px}
+  .board-free{display:none}
+  .board-foot{font-size:9.5px;letter-spacing:.18em}
+  .trust-item{padding:18px 14px 20px}
+  .trust-item strong{font-size:1.28rem}
+  .trust-item span{font-size:12px}
+  .districts-grid{gap:8px}
+  .district{padding:10px 4px 9px}
+  .district span{font-size:11.5px}
+  .districts-head{font-size:10px;letter-spacing:.14em;margin-bottom:16px}
+  .gauge{padding:24px 18px 22px;border-radius:22px}
+  .gauge-head{margin-bottom:26px}
+  .gauge-head strong{font-size:15.5px}
+  .gauge-steps{grid-template-columns:repeat(2,1fr);row-gap:26px}
+  .gauge-steps::before{display:none}
+  .gauge-steps .g-val{font-size:20px}
+  .gauge-steps .is-goal .g-val{font-size:15px}
+  .card{padding:24px 20px 26px}
+  .tl{padding:24px 22px}
+  .tl .when{font-size:22px}
+  .store{padding:20px 18px}
+  .store>img{width:68px;height:68px;border-radius:18px}
+  .faq{padding:20px 20px 22px}
+  .faq h3{font-size:16px}
+  .fact-table caption{padding:18px 18px 14px}
+  .fact-table th,.fact-table td{padding:13px 16px;font-size:14.3px}
+  .fact-table th{width:92px;white-space:normal}
+  .section{padding:64px 0}
+  .site-footer{padding:46px 0 36px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<!-- ═══════════════ 헤더 ═══════════════ -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="송도런 홈으로">
+      <img src="./assets/app-icon-512.png" width="40" height="40" alt="송도런 앱 아이콘">
+      <span class="brand-txt">
+        <strong>송도런</strong>
+        <span>RUN URBAN : SONGDO</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#districts">송도 1~8공구 대항전</a>
+      <a href="#benefit">제휴 혜택</a>
+      <a href="#features">기능</a>
+      <a href="#launch">출시 일정</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-gold btn-sm header-cta" href="https://www.instagram.com/songdorun.official/" target="_blank" rel="noopener">
+      인스타그램 <span class="arr" aria-hidden="true">↗</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ═══════════════ 히어로 ═══════════════ -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><i aria-hidden="true"></i>인천 연수구 송도국제도시 · 송도 1~8공구</p>
+        <h1 id="hero-title">
+          <span class="h1-pre"><span class="nw">송도 러닝·걷기 앱</span> · 송도런</span>
+          뛰기만 했는데,<br>
+          우리 공구도 이기고<br>
+          <em>동네 쿠폰</em>도 받는다고?
+        </h1>
+        <p class="hero-lead">
+          <strong>송도런(RUN URBAN : SONGDO)</strong>은 내가 사는 공구(1~8공구)의 이름으로 걷고 달리는
+          <strong>송도 1~8공구 대항전 앱</strong>입니다. 걷기(만보기)와 러닝 기록은 내 공구 점수에 합산되고,
+          송도 참여 인원이 목표에 도달하면 동네 카페 등 제휴 할인 혜택이 열립니다.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-gold btn-lg" href="https://www.instagram.com/songdorun.official/" target="_blank" rel="noopener">
+            출시 소식 받아보기 <span class="arr" aria-hidden="true">↗</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#districts">핵심 기능 보기</a>
+        </div>
+        <p class="hero-note"><i aria-hidden="true"></i><span>동네 제휴 혜택은 송도 참여 인원 목표 달성 시 <b>곧 오픈</b> · <b>무료</b> · 2027.01.10 Google Play 출시 예정</span></p>
+      </div>
+
+      <div class="hero-art">
+        <figure class="board" data-reveal>
+          <div class="board-head">
+            <span class="en">RUN URBAN : SONGDO</span>
+            <span>DISTRICTS 01 — 08</span>
+          </div>
+          <div class="board-grid">
+            <img src="./assets/emblem-songdo-1.png" width="269" height="360" alt="송도 1공구 엠블럼">
+            <img src="./assets/emblem-songdo-2.png" width="269" height="360" alt="송도 2공구 엠블럼">
+            <img src="./assets/emblem-songdo-3.png" width="269" height="360" alt="송도 3공구 엠블럼">
+            <img src="./assets/emblem-songdo-4.png" width="269" height="360" alt="송도 4공구 엠블럼">
+            <img src="./assets/emblem-songdo-5.png" width="269" height="360" alt="송도 5공구 엠블럼">
+            <img src="./assets/emblem-songdo-6.png" width="269" height="360" alt="송도 6공구 엠블럼">
+            <img src="./assets/emblem-songdo-7.png" width="269" height="360" alt="송도 7공구 엠블럼">
+            <img src="./assets/emblem-songdo-8.png" width="269" height="360" alt="송도 8공구 엠블럼">
+          </div>
+          <figcaption class="board-foot">8 DISTRICTS, 1 LEAGUE</figcaption>
+          <span class="board-flag">2027.01.10 출시 예정</span>
+          <span class="board-free" aria-hidden="true"><b>무료</b><span>FREE</span></span>
+        </figure>
+      </div>
+    </div>
+
+    <div class="trust">
+      <div class="wrap trust-grid">
+        <div class="trust-item"><strong>무료</strong><span>이용 가격</span></div>
+        <div class="trust-item"><strong>2027.01.10</strong><span>Android 정식 출시 예정</span></div>
+        <div class="trust-item"><strong>2027.01</strong><span>iOS 출시 예정</span></div>
+        <div class="trust-item"><strong>비공개 테스트</strong><span>Google Play · 14일 테스트 진행 중</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ 01 송도 1~8공구 대항전 ═══════════════ -->
+  <section class="section" id="districts" aria-labelledby="districts-title">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="sec-num">01 — DISTRICT LEAGUE</p>
+        <h2 id="districts-title">송도 1~8공구 대항전</h2>
+        <p class="sec-lead">
+          송도국제도시 1~8공구가 각자 한 팀입니다. 내가 사는 공구의 이름으로 걷기(만보기)와 러닝 기록이 쌓이고,
+          그 기록이 우리 공구 점수가 됩니다. 대표 선수단이 아니어도 송도 주민의 기록은 모두 내 공구 활동량에 반영됩니다.
+        </p>
+      </header>
+
+      <div class="cards-3">
+        <article class="card" data-reveal>
+          <div class="card-head">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4.2 15.6v-2.1c0-2.1-1-3.1-.97-5.5C3.26 5.3 4.7 2.2 7.6 2.2c1.8 0 2.4 1.8 2.4 3.4 0 3-1.9 5.5-1.9 8.4v1.6a1.95 1.95 0 1 1-3.9 0Z"/><path d="M19.8 20.4v-2.1c0-2.1 1-3.1.97-5.5-.03-2.7-1.47-5.8-4.37-5.8-1.8 0-2.4 1.8-2.4 3.4 0 3 1.9 5.5 1.9 8.4v1.6a1.95 1.95 0 1 0 3.9 0Z"/><path d="M4 12.2h4.2M15.8 16.9H20"/></svg>
+            </div>
+            <span class="num">01</span>
+          </div>
+          <h3>걷기(만보기)</h3>
+          <p>출퇴근길, 산책, 장보기. 오늘 걸은 만보가 그대로 우리 공구의 기록이 됩니다.</p>
+        </article>
+        <article class="card" data-reveal>
+          <div class="card-head">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 6l6 6-6 6"/><path d="M13 6l6 6-6 6"/></svg>
+            </div>
+            <span class="num">02</span>
+          </div>
+          <h3>러닝 기록</h3>
+          <p>가볍게 뛴 날도, 길게 뛴 날도 달린 기록은 같은 공구 점수에 합산됩니다.</p>
+        </article>
+        <article class="card" data-reveal>
+          <div class="card-head">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.2c0 4.6-3.1 7.9-7.5 10-4.4-2.1-7.5-5.4-7.5-10V6L12 3z"/><path d="M8.8 11.6l3.2-3.2 3.2 3.2"/></svg>
+            </div>
+            <span class="num">03</span>
+          </div>
+          <h3>공구 점수 합산</h3>
+          <p>공구별 기록이 한곳에 모여 우리 공구의 활동량이 됩니다. 이번 주 우리 공구가 어디쯤인지 함께 지켜보세요.</p>
+        </article>
+      </div>
+
+      <div class="districts" data-reveal>
+        <div class="districts-head">
+          <span class="en">DISTRICTS 01 — 08</span>
+          <span>송도 1~8공구 엠블럼</span>
+        </div>
+        <div class="districts-grid">
+          <div class="district"><img src="./assets/emblem-songdo-1.png" width="269" height="360" alt="송도 1공구 엠블럼"><span>1공구</span></div>
+          <div class="district"><img src="./assets/emblem-songdo-2.png" width="269" height="360" alt="송도 2공구 엠블럼"><span>2공구</span></div>
+          <div class="district"><img src="./assets/emblem-songdo-3.png" width="269" height="360" alt="송도 3공구 엠블럼"><span>3공구</span></div>
+          <div class="district"><img src="./assets/emblem-songdo-4.png" width="269" height="360" alt="송도 4공구 엠블럼"><span>4공구</span></div>
+          <div class="district"><img src="./assets/emblem-songdo-5.png" width="269" height="360" alt="송도 5공구 엠블럼"><span>5공구</span></div>
+          <div class="district"><img src="./assets/emblem-songdo-6.png" width="269" height="360" alt="송도 6공구 엠블럼"><span>6공구</span></div>
+          <div class="district"><img src="./assets/emblem-songdo-7.png" width="269" height="360" alt="송도 7공구 엠블럼"><span>7공구</span></div>
+          <div class="district"><img src="./assets/emblem-songdo-8.png" width="269" height="360" alt="송도 8공구 엠블럼"><span>8공구</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ 02 지역 제휴 혜택 게이지 ═══════════════ -->
+  <section class="section section-navy" id="benefit" aria-labelledby="benefit-title">
+    <div class="wrap benefit-grid">
+      <div class="benefit-copy" data-reveal>
+        <p class="sec-num on-dark">02 — LOCAL BENEFIT GAUGE</p>
+        <h2 id="benefit-title">모일수록 열리는<br><em>동네 혜택</em></h2>
+        <p class="sec-lead">
+          송도런은 혼자 달리는 앱이 아닙니다. 송도 참여 인원이 단계별 목표에 도달하면
+          송도 동네 카페 등 제휴 매장의 할인 혜택이 열립니다. 지금은 참여 인원이 목표를 향해 쌓여 가는 단계입니다.
+        </p>
+        <ul class="benefit-points">
+          <li><b>지역 제휴 혜택 게이지</b> — 참여 인원이 늘수록 다음 단계가 열립니다.</li>
+          <li><b>1호 제휴 카페 오픈</b> — 3단계 목표(300명)에 도달하면 1호 제휴 카페가 문을 엽니다.</li>
+          <li><b>오픈 예정</b> — 제휴 매장과 할인 내용은 확정되는 대로 공식 인스타그램에서 안내합니다.</li>
+        </ul>
+      </div>
+
+      <div class="gauge" data-reveal>
+        <div class="gauge-head">
+          <strong>지역 제휴 혜택 게이지</strong>
+          <span class="chip-soon">오픈 예정</span>
+        </div>
+        <ol class="gauge-steps">
+          <li>
+            <span class="dot">01</span>
+            <span class="g-stage">1단계</span>
+            <strong class="g-val">30명</strong>
+          </li>
+          <li>
+            <span class="dot">02</span>
+            <span class="g-stage">2단계</span>
+            <strong class="g-val">100명</strong>
+          </li>
+          <li>
+            <span class="dot">03</span>
+            <span class="g-stage">3단계</span>
+            <strong class="g-val">300명</strong>
+          </li>
+          <li class="is-goal">
+            <span class="dot" aria-hidden="true">★</span>
+            <span class="g-stage">목표 달성</span>
+            <strong class="g-val">1호 제휴<br>카페 오픈</strong>
+          </li>
+        </ol>
+        <p class="gauge-note">숫자는 송도 참여 인원 기준 단계별 목표입니다. 제휴 매장과 혜택 내용은 확정되는 대로 공식 인스타그램(@songdorun.official)에서 안내합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ 03 함께 쓰는 기능 ═══════════════ -->
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="sec-num">03 — MORE IN SONGDORUN</p>
+        <h2 id="features-title">송도런을 채우는 네 가지</h2>
+        <p class="sec-lead"><span class="nw">걷기·러닝</span> 대항전과 제휴 혜택 게이지 말고도, 송도런에는 이렇게 함께 쓰는 기능이 있습니다.</p>
+      </header>
+
+      <div class="cards-2">
+        <article class="card feat" data-reveal>
+          <div class="feat-top">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="5.2"/><circle cx="15" cy="12" r="5.2"/></svg>
+            </div>
+            <span class="plan">지원 예정</span>
+          </div>
+          <h3>기존 러닝 앱 기록 연동</h3>
+          <p>쓰던 러닝 앱을 바꾸지 않아도 됩니다. 삼성 헬스, Garmin, Nike Run Club, Strava 등 기존 러닝 앱 기록 연동을 지원할 예정입니다.</p>
+          <ul class="tags" aria-label="연동 지원 예정 앱">
+            <li class="tag"><i class="sq" aria-hidden="true"></i>삼성 헬스</li>
+            <li class="tag"><i class="ci" aria-hidden="true"></i>Garmin</li>
+            <li class="tag"><i class="tri" aria-hidden="true"></i>Nike Run Club</li>
+            <li class="tag"><i class="di" aria-hidden="true"></i>Strava</li>
+          </ul>
+        </article>
+        <article class="card feat" data-reveal>
+          <div class="feat-top">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 20h4.5v-7H4z"/><path d="M9.8 20h4.5V8.5H9.8z"/><path d="M15.5 20H20v-4.5h-4.5z"/></svg>
+            </div>
+          </div>
+          <h3>주간 시상식</h3>
+          <p>매주 기록을 기준으로 공구와 개인의 성과를 시상합니다. 한 주의 기록이 다음 주의 목표가 됩니다.</p>
+        </article>
+        <article class="card feat" data-reveal>
+          <div class="feat-top">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4.8"/><path d="M9.2 13.2L7.5 21l4.5-2.4L16.5 21l-1.7-7.8"/></svg>
+            </div>
+          </div>
+          <h3>송도 신기록(SR) 명예의 전당</h3>
+          <p>송도 전체 최고 기록은 ‘송도 신기록(SR)’으로 명예의 전당에 남습니다. 공구별 신기록(DR)도 함께 기록됩니다.</p>
+        </article>
+        <article class="card feat" data-reveal>
+          <div class="feat-top">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="7" cy="9.5" r="2.3"/><circle cx="12" cy="7.5" r="2.3"/><circle cx="17" cy="9.5" r="2.3"/><path d="M3.8 18c.5-2.4 1.7-3.6 3.2-3.6M20.2 18c-.5-2.4-1.7-3.6-3.2-3.6M8.6 19c.6-2 1.9-3 3.4-3s2.8 1 3.4 3"/></svg>
+            </div>
+          </div>
+          <h3>크루 리그</h3>
+          <p>러닝 크루끼리 겨루는 크루 리그. 송도 1~8공구 대항전과 함께, 팀 단위로도 달릴 수 있습니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ 04 출시 일정 ═══════════════ -->
+  <section class="section section-navy" id="launch" aria-labelledby="launch-title">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="sec-num on-dark">04 — LAUNCH</p>
+        <h2 id="launch-title">출시 일정</h2>
+        <p class="sec-lead">송도런은 지금 Google Play에서 14일 비공개 테스트를 진행 중입니다. Android가 먼저, iOS가 뒤따릅니다.</p>
+      </header>
+
+      <div class="timeline">
+        <article class="tl tl-now" data-reveal>
+          <p class="when">NOW</p>
+          <h3>14일 비공개 테스트 진행 중</h3>
+          <p>정식 출시 전, Google Play에서 안정성을 다듬는 비공개 테스트 기간입니다.</p>
+        </article>
+        <article class="tl" data-reveal>
+          <p class="when">2027.01.10</p>
+          <h3>Android 정식 출시 예정</h3>
+          <p>Google Play에서 무료로 만날 수 있습니다. 패키지명은 kr.runurban.app입니다.</p>
+        </article>
+        <article class="tl" data-reveal>
+          <p class="when">2027.01</p>
+          <h3>iOS 출시 예정</h3>
+          <p>아이폰 사용자도 2027년 1월 중 송도런을 만날 수 있습니다.</p>
+        </article>
+      </div>
+
+      <div class="store" data-reveal>
+        <img src="./assets/app-icon-512.png" width="84" height="84" alt="송도런 앱 아이콘">
+        <div class="store-info">
+          <p class="store-kicker">RUN URBAN : SONGDO</p>
+          <h3>송도런</h3>
+          <p class="store-meta">
+            <span><b>무료</b></span>
+            <span>Android · Google Play</span>
+            <span>출시 예정 <b>2027.01.10</b></span>
+            <span>개발자 <b>MomentYu</b></span>
+          </p>
+        </div>
+        <a class="btn btn-gold" href="https://www.instagram.com/songdorun.official/" target="_blank" rel="noopener">
+          인스타그램에서 소식 받기 <span class="arr" aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <p class="launch-note">출시 일정과 세부 기능은 출시 전 다듬어지는 과정에서 달라질 수 있습니다. 가장 빠른 소식은 공식 인스타그램 <a href="https://www.instagram.com/songdorun.official/" target="_blank" rel="noopener">@songdorun.official</a>에서 전해 드립니다.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════ 05 FAQ ═══════════════ -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="sec-num">05 — FAQ</p>
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <p class="sec-lead">송도 러닝 앱, 송도런을 처음 만나는 분들이 가장 많이 묻는 8가지입니다.</p>
+      </header>
+
+      <div class="faq-grid">
+        <article class="faq" data-reveal>
+          <h3><span class="q" aria-hidden="true">Q</span>송도 러닝 앱 추천? 송도런은 어떤 앱인가요?</h3>
+          <p>송도런(RUN URBAN: SONGDO)은 인천광역시 연수구 송도국제도시(송도 1~8공구)를 위한 무료 <span class="nw">걷기·러닝</span> 대항전 앱입니다. 내가 사는 공구(1~8공구)의 이름으로 걷기(만보기)와 러닝 기록이 공구 점수에 합산되고, 송도 참여 인원이 목표에 도달하면 동네 카페 등 제휴 할인 혜택이 열립니다. Android는 2027년 1월 10일 Google Play 정식 출시 예정이고, iOS는 2027년 1월 중 출시 예정입니다.</p>
+        </article>
+        <article class="faq" data-reveal>
+          <h3><span class="q" aria-hidden="true">Q</span>송도런은 무료인가요?</h3>
+          <p>네, 송도런은 무료입니다. 송도 1~8공구 대항전과 지역 제휴 혜택 게이지 등 송도런의 서비스를 무료로 이용할 수 있습니다.</p>
+        </article>
+        <article class="faq" data-reveal>
+          <h3><span class="q" aria-hidden="true">Q</span>송도런은 언제 출시되나요?</h3>
+          <p>Android(Google Play)는 2027년 1월 10일 정식 출시 예정이며, 현재 14일 비공개 테스트를 진행 중입니다. iOS는 2027년 1월 중 출시 예정입니다. 출시 일정과 테스트 참여 안내는 공식 인스타그램(@songdorun.official)에서 가장 먼저 공개됩니다.</p>
+        </article>
+        <article class="faq" data-reveal>
+          <h3><span class="q" aria-hidden="true">Q</span>아이폰(iOS)도 지원하나요?</h3>
+          <p>네. iOS는 2027년 1월 중 출시 예정입니다. Android가 2027년 1월 10일 먼저 정식 출시 예정입니다.</p>
+        </article>
+        <article class="faq" data-reveal>
+          <h3><span class="q" aria-hidden="true">Q</span>기존 러닝 앱 기록을 연동할 수 있나요?</h3>
+          <p>네. 삼성 헬스, Garmin, Nike Run Club, Strava 등 기존 러닝 앱의 기록 연동을 지원할 예정입니다.</p>
+        </article>
+        <article class="faq" data-reveal>
+          <h3><span class="q" aria-hidden="true">Q</span>걷기(만보기)도 반영되나요?</h3>
+          <p>네. 걷기(만보기)와 러닝 기록 모두 내가 사는 공구 점수에 합산됩니다. 대표 선수단이 아니어도 송도 주민의 기록은 모두 내 공구 활동량에 반영됩니다.</p>
+        </article>
+        <article class="faq" data-reveal>
+          <h3><span class="q" aria-hidden="true">Q</span>송도 1~8공구 제휴 할인은 어떻게 열리나요?</h3>
+          <p>송도 참여 인원이 단계별 목표(1단계 30명 · 2단계 100명 · 3단계 300명)에 도달하면 1호 제휴 카페가 오픈합니다. 송도 동네 카페 등 제휴 매장의 할인 혜택은 오픈 예정이며, 제휴 매장과 혜택 내용은 확정되는 대로 공식 인스타그램(@songdorun.official)에서 안내합니다.</p>
+        </article>
+        <article class="faq" data-reveal>
+          <h3><span class="q" aria-hidden="true">Q</span>송도 러닝 크루도 참여할 수 있나요?</h3>
+          <p>네. 송도런에는 러닝 크루끼리 겨루는 크루 리그가 있습니다. 송도 1~8공구 대항전과 함께 운영되며, 자세한 참여 방식은 공식 인스타그램(@songdorun.official)에서 안내합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ 06 핵심 요약 (Fact Table) ═══════════════ -->
+  <section class="section section-cream-2" id="facts" aria-labelledby="facts-title">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="sec-num">06 — FACT SHEET</p>
+        <h2 id="facts-title">한눈에 보는 송도런 핵심 요약</h2>
+        <p class="sec-lead">서비스명부터 출시일까지, 송도런의 핵심 정보를 한 표에 정리했습니다.</p>
+      </header>
+
+      <div class="fact-card" data-reveal>
+        <table class="fact-table">
+          <caption>SONGDO RUN — FACT SHEET</caption>
+          <tbody>
+            <tr>
+              <th scope="row">서비스명</th>
+              <td><strong>송도런</strong> (RUN URBAN : SONGDO)</td>
+            </tr>
+            <tr>
+              <th scope="row">패키지명</th>
+              <td><strong>kr.runurban.app</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">지역</th>
+              <td>인천광역시 연수구 송도국제도시 (송도 1~8공구)</td>
+            </tr>
+            <tr>
+              <th scope="row">가격</th>
+              <td><strong>무료</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">지원 OS</th>
+              <td>Android (Google Play) · iOS (2027년 1월 중 출시 예정)</td>
+            </tr>
+            <tr>
+              <th scope="row">출시일</th>
+              <td>Android <strong>2027년 1월 10일 정식 출시 예정</strong> (현재 14일 비공개 테스트 진행 중)<span class="sub">iOS 2027년 1월 중 출시 예정</span></td>
+            </tr>
+            <tr>
+              <th scope="row">핵심 기능</th>
+              <td>
+                <strong>① 송도 1~8공구 대항전</strong> — 걷기(만보기)와 러닝 기록이 내가 사는 공구 점수에 합산
+                <span class="sub"><strong>② 지역 제휴 혜택 게이지</strong> — 참여 인원 목표(1단계 30명 · 2단계 100명 · 3단계 300명) 달성 시 1호 제휴 카페 오픈, 제휴 할인 혜택 오픈 예정</span>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">보조 기능</th>
+              <td>
+                기존 러닝 앱 기록 연동(지원 예정: 삼성 헬스 · Garmin · Nike Run Club · Strava 등) · 주간 시상식 · 송도 신기록(SR) 명예의 전당 · 크루 리그
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">개발자</th>
+              <td>MomentYu (Google Play 개발자명)</td>
+            </tr>
+            <tr>
+              <th scope="row">공식 채널</th>
+              <td><a href="https://www.instagram.com/songdorun.official/" target="_blank" rel="noopener">인스타그램 @songdorun.official</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ═══════════════ 푸터 ═══════════════ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="foot-brand" href="#top">
+        <img src="./assets/runurban-songdo-logo.png" width="60" height="60" alt="RUN URBAN : SONGDO 로고">
+        <span>
+          <strong>송도런</strong>
+          <span>RUN URBAN : SONGDO</span>
+          <em>송도 1~8공구 <span class="nw">걷기·러닝</span> 대항전 · 인천광역시 연수구 송도국제도시</em>
+        </span>
+      </a>
+      <nav class="foot-links" aria-label="바닥글 메뉴">
+        <a href="https://www.instagram.com/songdorun.official/" target="_blank" rel="noopener">인스타그램 @songdorun.official ↗</a>
+        <a href="#districts">송도 1~8공구 대항전</a>
+        <a href="#benefit">제휴 혜택 게이지</a>
+        <a href="#faq">자주 묻는 질문</a>
+        <a href="#facts">핵심 요약</a>
+        <a href="./llms.txt">llms.txt</a>
+      </nav>
+    </div>
+    <div class="foot-legal">
+      <p>© 2026 RUN URBAN : SONGDO · 송도런 · 개발자 MomentYu. 출시 전 안내 페이지이며, 출시 일정과 세부 기능은 다듬어지는 과정에서 달라질 수 있습니다.</p>
+      <p>삼성 헬스, Garmin, Nike Run Club, Strava는 각 사의 상표이며, 송도런은 각 사와 제휴·후원 관계가 없습니다.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════ JSON-LD 1: SoftwareApplication ═══════════════ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://autorysupport-bot.github.io/runurban/#software",
+  "name": "송도런",
+  "alternateName": ["RUN URBAN: SONGDO", "송도런 (RUN URBAN: SONGDO)", "SongdoRun"],
+  "url": "https://autorysupport-bot.github.io/runurban/",
+  "description": "송도런(RUN URBAN: SONGDO)은 인천광역시 연수구 송도국제도시(송도 1~8공구)를 위한 무료 걷기·러닝 대항전 앱입니다. 걷기(만보기)와 러닝 기록이 내가 사는 공구 점수에 합산되고, 송도 참여 인원이 목표(1단계 30명·2단계 100명·3단계 300명)에 도달하면 동네 카페 등 제휴 할인 혜택이 열립니다. Android는 2027년 1월 10일 Google Play 정식 출시 예정, iOS는 2027년 1월 중 출시 예정입니다.",
+  "applicationCategory": "HealthApplication",
+  "applicationSubCategory": "걷기·러닝 대항전",
+  "operatingSystem": "Android (Google Play) 2027년 1월 10일 출시 예정, iOS 2027년 1월 중 출시 예정",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW",
+    "availability": "https://schema.org/PreOrder"
+  },
+  "datePublished": "2027-01-10",
+  "image": "https://autorysupport-bot.github.io/runurban/og-image.png",
+  "publisher": {"@type": "Organization", "name": "MomentYu"},
+  "areaServed": {"@type": "Place", "name": "인천광역시 연수구 송도국제도시"},
+  "sameAs": ["https://www.instagram.com/songdorun.official/"],
+  "keywords": "송도런, RUN URBAN: SONGDO, 송도 러닝 앱, 송도 걷기 앱, 송도 만보기, 송도 1~8공구, 송도국제도시, kr.runurban.app"
+}
+</script>
+
+<!-- ═══════════════ JSON-LD 2: FAQPage ═══════════════ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://autorysupport-bot.github.io/runurban/#faq",
+  "inLanguage": "ko",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "송도 러닝 앱 추천? 송도런은 어떤 앱인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "송도런(RUN URBAN: SONGDO)은 인천광역시 연수구 송도국제도시(송도 1~8공구)를 위한 무료 걷기·러닝 대항전 앱입니다. 내가 사는 공구(1~8공구)의 이름으로 걷기(만보기)와 러닝 기록이 공구 점수에 합산되고, 송도 참여 인원이 목표에 도달하면 동네 카페 등 제휴 할인 혜택이 열립니다. Android는 2027년 1월 10일 Google Play 정식 출시 예정이고, iOS는 2027년 1월 중 출시 예정입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "송도런은 무료인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 송도런은 무료입니다. 송도 1~8공구 대항전과 지역 제휴 혜택 게이지 등 송도런의 서비스를 무료로 이용할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "송도런은 언제 출시되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Android(Google Play)는 2027년 1월 10일 정식 출시 예정이며, 현재 14일 비공개 테스트를 진행 중입니다. iOS는 2027년 1월 중 출시 예정입니다. 출시 일정과 테스트 참여 안내는 공식 인스타그램(@songdorun.official)에서 가장 먼저 공개됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "아이폰(iOS)도 지원하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. iOS는 2027년 1월 중 출시 예정입니다. Android가 2027년 1월 10일 먼저 정식 출시 예정입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기존 러닝 앱 기록을 연동할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 삼성 헬스, Garmin, Nike Run Club, Strava 등 기존 러닝 앱의 기록 연동을 지원할 예정입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "걷기(만보기)도 반영되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 걷기(만보기)와 러닝 기록 모두 내가 사는 공구 점수에 합산됩니다. 대표 선수단이 아니어도 송도 주민의 기록은 모두 내 공구 활동량에 반영됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "송도 1~8공구 제휴 할인은 어떻게 열리나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "송도 참여 인원이 단계별 목표(1단계 30명 · 2단계 100명 · 3단계 300명)에 도달하면 1호 제휴 카페가 오픈합니다. 송도 동네 카페 등 제휴 매장의 할인 혜택은 오픈 예정이며, 제휴 매장과 혜택 내용은 확정되는 대로 공식 인스타그램(@songdorun.official)에서 안내합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "송도 러닝 크루도 참여할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 송도런에는 러닝 크루끼리 겨루는 크루 리그가 있습니다. 송도 1~8공구 대항전과 함께 운영되며, 자세한 참여 방식은 공식 인스타그램(@songdorun.official)에서 안내합니다."
+      }
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('[data-reveal]');
+  if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+<noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
+</body>
+</html>

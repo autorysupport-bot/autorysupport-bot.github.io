@@ -1,0 +1,26 @@
+{
+  "name": "송도런 (RUN URBAN : SONGDO)",
+  "short_name": "송도런",
+  "description": "인천 연수구 송도국제도시 1~8공구 걷기·러닝 대항전 앱. 무료 · 2027년 1월 10일 Google Play 출시 예정.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#091A2E",
+  "theme_color": "#091A2E",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
